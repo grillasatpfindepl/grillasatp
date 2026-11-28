@@ -121,6 +121,24 @@ select.input{padding:0 10px}
 .cal-head,.cal-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal-head span{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:2px 0}
 .day{height:54px;border:0;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;background:#fff;box-shadow:inset 0 0 0 1px #DDE2E9;min-width:0}
+.day{position:relative}
+.day .ck{position:absolute;top:1px;right:3px;font-size:11px;line-height:1}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{display:flex;align-items:center;gap:14px;background:#fff;border:0;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(22,32,43,.06),inset 0 0 0 1px var(--line);text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:84px;width:100%}
+.tile .ti{flex-shrink:0;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.tile .tt{font-size:18px;font-weight:700;display:block}
+.tile .ts{font-size:14px;color:var(--muted);display:block;margin-top:2px}
+.volver{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--accent);font:inherit;font-weight:700;font-size:15px;padding:6px 0;cursor:pointer;min-height:40px}
+.cum-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.cum-dia{flex-shrink:0;width:46px;height:46px;border-radius:12px;background:var(--accent-xl);color:var(--accent-d);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.cum-dia b{font-size:18px}.cum-dia span{font-size:10px;font-weight:700;text-transform:uppercase;margin-top:2px}
+.cum-hoy{background:linear-gradient(135deg,#FFF1CC,#FFE3EC);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}
+.cum-hoy .em{font-size:30px;line-height:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex-shrink:0;height:36px;padding:0 14px;border-radius:18px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.texto-body{white-space:pre-line;color:var(--ink2);font-size:15px;line-height:1.55;overflow-wrap:anywhere}
 .day .n{font-size:16px;font-weight:600;color:var(--ink)}
 .day .s{font-size:10px;font-weight:700;line-height:12px;min-height:12px;color:var(--accent);white-space:nowrap;overflow:hidden;max-width:100%}
 .day.other .n{color:var(--muted);font-weight:500}
@@ -283,6 +301,11 @@ const ICON = {
   camera: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>',
   play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>',
   globe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  cake: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3"/><path d="M7 4h.01M12 4h.01M17 4h.01"/></svg>',
+  doc: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+  chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>',
+  team: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 9M22 21v-1a6 6 0 0 0-4-5.6"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
   img: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>',
   help: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg>',
   lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
@@ -500,7 +523,7 @@ function seccionDelLink() {
   const pedida = (location.hash || '').slice(1);
   if (!pedida) return null;
   history.replaceState(null, '', location.pathname);
-  const permitidas = esAdmin() ? ['solicitudes', 'personal', 'preguntas', 'registro', 'calendarioGeneral', 'grillasAdmin', 'alertas'] : ['calendario', 'pedidos', 'ayuda', 'links', 'grillas'];
+  const permitidas = esAdmin() ? ['solicitudes', 'personal', 'preguntas', 'registro', 'calendarioGeneral', 'grillasAdmin', 'alertas', 'cumples', 'textosAdmin'] : ['calendario', 'pedidos', 'ayuda', 'links', 'grillas', 'equipo', 'cumples', 'textos', 'datos'];
   return permitidas.includes(pedida) ? pedida : null;
 }
 window.addEventListener('hashchange', () => {
@@ -519,6 +542,11 @@ async function cargarBase() {
   S.feriadosList = f.data || [];
   S.feriados = Object.fromEntries(S.feriadosList.map(x => [x.fecha, x.nombre]));
   S.excepciones = e.data || [];
+  await cargarCumples();
+}
+async function cargarCumples() {
+  const { data, error } = await sb.rpc('cumpleanios');
+  S.cumples = error ? [] : (data || []);
 }
 async function salir() {
   await desvincularAvisos();
@@ -652,12 +680,13 @@ function redraw() {
 
 /* ================= Trabajador: estructura ================= */
 function renderWorkerShell() {
-  const items = [['calendario', 'Calendario', ICON.cal], ['pedidos', 'Mis pedidos', ICON.list], ['grillas', 'Grillas', ICON.img], ['links', 'Links', ICON.link], ['ayuda', 'Ayuda', ICON.help]];
+  const items = [['calendario', 'Calendario', ICON.cal], ['pedidos', 'Mis pedidos', ICON.list], ['grillas', 'Grillas', ICON.img], ['equipo', 'Equipo', ICON.team], ['ayuda', 'Ayuda', ICON.help]];
+  const activa = SUB_EQUIPO.includes(S.view) ? 'equipo' : S.view;
   $app().innerHTML = `
     <div class="w-shell">
       <main class="w-main" id="main"></main>
       <nav class="w-nav" aria-label="Secciones">
-        ${items.map(([v, t, i]) => `<button data-act="go" data-v="${v}" ${S.view === v ? 'aria-current="page"' : ''}>${i}${t}</button>`).join('')}
+        ${items.map(([v, t, i]) => `<button data-act="go" data-v="${v}" ${activa === v ? 'aria-current="page"' : ''}>${i}${t}</button>`).join('')}
       </nav>
     </div>`;
 }
@@ -719,8 +748,9 @@ VIEWS.calendario = {
         if (!x.mio && !x.full && (x.past || !x.ab)) cls += ' dis';
         if (x.other) cls += ' other';
         if (selected) cls = 'day sel';
-        const label = cap(fechaLarga(x.d)) + (sub ? ', ' + sub : '') + (x.fer ? ' (' + x.fer + ')' : '');
-        return `<button class="${cls}" data-act="${espera ? 'espera' : 'pick'}" data-v="${vac ? s : x.d}" ${disabled ? 'disabled' : ''} aria-pressed="${selected}" aria-label="${esc(label)}"><span class="n">${parse(x.d).getUTCDate()}</span><span class="s">${esc(sub)}</span></button>`;
+        const ck = cumplesDel(x.d);
+        const label = cap(fechaLarga(x.d)) + (sub ? ', ' + sub : '') + (x.fer ? ' (' + x.fer + ')' : '') + (ck.length ? ', cumpleaños de ' + ck.map(c => c.nombre).join(' y ') : '');
+        return `<button class="${cls}" data-act="${espera ? 'espera' : 'pick'}" data-v="${vac ? s : x.d}" ${disabled ? 'disabled' : ''} aria-pressed="${selected}" aria-label="${esc(label)}">${ck.length && !x.other ? '<span class="ck" aria-hidden="true">🎂</span>' : ''}<span class="n">${parse(x.d).getUTCDate()}</span><span class="s">${esc(sub)}</span></button>`;
       }).join('') + '</div>';
     }
     const disp = mesesDisponibles();
@@ -767,7 +797,9 @@ VIEWS.calendario = {
         <span><i style="background:#E3E6EB;box-shadow:inset 0 0 0 1px #B8BFC9"></i>Cupo lleno</span>
         <span><i style="background:#FFF7E0;box-shadow:inset 0 0 0 2px #D9A21B"></i>Tu pedido</span>
         <span><i style="background:var(--accent)"></i>Tu selección</span>
+        ${cumplesDelMes(m).length ? '<span>🎂 Cumpleaños</span>' : ''}
       </div>
+      ${cumplesDelMes(m).length ? `<p class="small" style="color:var(--ink2);padding:0 2px">🎂 <b>Cumplen en ${MESES[m]}:</b> ${cumplesDelMes(m).map(c => esc(c.nombre + ' ' + (c.apellido || '').charAt(0) + '.') + ' (' + c.dia + ')').join(', ')}</p>` : ''}
       <div class="w-bar">${bar}</div>`;
   }
 };
@@ -900,12 +932,13 @@ VIEWS.grillas = {
     const [g, al] = await Promise.all([cargarGrillas(), cargarAlertasVigentes()]);
     S.w.grillas = g; S.w.alertas = al; S.w.alertaVista = leerVista(); marcarVistas(al);
   },
-  draw() { return '<h1>Grillas</h1>' + cajaAlertas(S.w.alertas, S.w.alertaVista) + bannerInstalar() + drawGrillas(S.w.grillas, S.w.grillaCat, false); }
+  draw() { return '<h1>Grillas</h1>' + cajaCumpleHoy() + cajaAlertas(S.w.alertas, S.w.alertaVista) + bannerInstalar() + drawGrillas(S.w.grillas, S.w.grillaCat, false); }
 };
 
 /* ---------- Links ---------- */
-const LINK_CATS = [['equipo', 'Equipo'], ['mails', 'Mails útiles'], ['centro', 'Centro cultural'], ['redes', 'Redes sociales']];
+const LINK_CATS = [['equipo', 'Equipo'], ['mails', 'Mails útiles'], ['centro', 'Centro cultural'], ['redes', 'Redes sociales'], ['datos', 'Carga de datos (formularios)']];
 const WEB_CATS = LINK_CATS.filter(([k]) => k !== 'mails');
+const VER_CATS = LINK_CATS.filter(([k]) => k !== 'datos');
 const mailDe = url => String(url || '').replace(/^mailto:/i, '');
 async function cargarLinks() {
   const { data, error } = await sb.from('links').select('*').order('categoria').order('orden').order('id');
@@ -931,8 +964,9 @@ VIEWS.links = {
   async load() { S.w.links = await cargarLinks(); },
   draw() {
     const L = S.w.links || [];
-    if (!L.length) return '<h1>Links</h1><div class="empty">Todavía no hay links ni mails cargados.</div>';
-    return '<h1>Links</h1>' + LINK_CATS.map(([k, t]) => {
+    const cab = volverEquipo() + '<h1>Links y mails</h1>';
+    if (!L.some(l => l.categoria !== 'datos')) return cab + '<div class="empty">Todavía no hay links ni mails cargados.</div>';
+    return cab + VER_CATS.map(([k, t]) => {
       const items = L.filter(l => l.categoria === k && urlSegura(l.url));
       if (!items.length) return '';
       if (k === 'mails') return `<h2 style="padding-left:2px">${t}</h2>
@@ -957,6 +991,146 @@ VIEWS.links = {
     }).join('');
   }
 };
+
+/* ---------- Equipo (cumpleaños, textos útiles, carga de datos, links) ---------- */
+const SUB_EQUIPO = ['equipo', 'cumples', 'textos', 'datos', 'links'];
+const volverEquipo = () => esAdmin() ? '' : '<button class="volver" data-act="go" data-v="equipo">' + ICON.back + 'Equipo</button>';
+function hoyDM() { const d = parse(hoy()); return { dia: d.getUTCDate(), mes: d.getUTCMonth() + 1, y: d.getUTCFullYear() }; }
+const bisiesto = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+// Cumpleaños de una fecha ISO; el 29/2 se festeja el 28/2 los años que no son bisiestos
+function cumplesDel(iso) {
+  const d = parse(iso), dia = d.getUTCDate(), mes = d.getUTCMonth() + 1, y = d.getUTCFullYear();
+  return (S.cumples || []).filter(c => (c.mes === mes && c.dia === dia) || (mes === 2 && dia === 28 && c.mes === 2 && c.dia === 29 && !bisiesto(y)));
+}
+const cumplesDelMes = m0 => (S.cumples || []).filter(c => c.mes === m0 + 1).sort((a, b) => a.dia - b.dia);
+function cajaCumpleHoy() {
+  const hoyC = cumplesDel(hoy());
+  if (!hoyC.length) return '';
+  const yo = hoyC.find(c => c.personal_id === S.me.id), otros = hoyC.filter(c => c.personal_id !== S.me.id);
+  let html = '';
+  if (yo) html += `<div class="cum-hoy" role="note"><span class="em" aria-hidden="true">🎉</span><div><span class="b" style="font-size:17px;display:block">¡Feliz cumpleaños, ${esc(S.me.nombre || '')}!</span><span class="small" style="color:var(--ink2)">Te saluda todo el equipo de ATP.</span></div></div>`;
+  if (otros.length) html += `<button class="cum-hoy" data-act="go" data-v="cumples" style="border:0;width:100%;text-align:left;font:inherit;cursor:pointer"><span class="em" aria-hidden="true">🎂</span><div style="min-width:0"><span class="b" style="font-size:17px;display:block">Hoy cumple${otros.length > 1 ? 'n' : ''} ${esc(otros.map(c => c.nombre + ' ' + (c.apellido || '')).join(', ').replace(/, ([^,]*)$/, ' y $1'))}</span><span class="small" style="color:var(--ink2)">¡No te olvides de saludar${otros.length > 1 ? 'los' : ''}!</span></div></button>`;
+  return `<div class="stack-s">${html}</div>`;
+}
+VIEWS.equipo = {
+  async load() {
+    const [L, T] = await Promise.all([cargarLinks(), sb.from('textos').select('id', { count: 'exact', head: true })]);
+    S.w.links = L; S.w.nTextos = T.count || 0;
+  },
+  draw() {
+    const hoyC = cumplesDel(hoy()), m = parse(hoy()).getUTCMonth();
+    const nMes = cumplesDelMes(m).length, nForm = (S.w.links || []).filter(l => l.categoria === 'datos').length;
+    const nLinks = (S.w.links || []).filter(l => l.categoria !== 'datos').length;
+    const tile = (v, ic, bg, fg, t, sub) => `<button class="tile" data-act="go" data-v="${v}"><span class="ti" style="background:${bg};color:${fg}">${ic}</span><span style="min-width:0;flex:1"><span class="tt">${t}</span><span class="ts">${sub}</span></span><span class="muted" aria-hidden="true" style="transform:rotate(-90deg)">${ICON.chev}</span></button>`;
+    return `<h1>Equipo</h1>
+      ${cajaCumpleHoy()}
+      <div class="tiles">
+        ${tile('cumples', ICON.cake, '#FFE3EC', '#9A2A5E', 'Cumpleaños', hoyC.length ? 'Hoy cumple ' + esc(hoyC.map(c => c.nombre).join(' y ')) : nMes ? nMes + (nMes === 1 ? ' cumpleaños' : ' cumpleaños') + ' en ' + MESES[m] : 'Los cumpleaños del equipo')}
+        ${tile('textos', ICON.doc, '#E3EDF9', '#174A88', 'Textos útiles', S.w.nTextos ? S.w.nTextos + (S.w.nTextos === 1 ? ' texto' : ' textos') + ' para el trabajo' : 'Información útil para el trabajo')}
+        ${tile('datos', ICON.chart, '#DDF3E4', '#1E6B3A', 'Carga de datos', nForm ? 'Cargá los números de las actividades' : 'Estadísticas de las actividades')}
+        ${tile('links', ICON.link, '#FFF1CC', '#7A4D00', 'Links y mails', nLinks ? 'Grupo del equipo, mails útiles y más' : 'Links y mails útiles')}
+      </div>`;
+  }
+};
+// --- Cumpleaños
+const opcDias = sel => '<option value="">Día</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${sel === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('');
+const opcMeses = sel => '<option value="">Mes</option>' + MESES.map((t, i) => `<option value="${i + 1}" ${sel === i + 1 ? 'selected' : ''}>${cap(t)}</option>`).join('');
+const fechaCumple = (d, m) => d + ' de ' + MESES[m - 1];
+VIEWS.cumples = {
+  async load() { await cargarCumples(); },
+  draw() {
+    const me = S.me, hm = hoyDM();
+    const yo = (S.cumples || []).find(c => c.personal_id === me.id);
+    const editar = !yo || S.w.cumpleEdit;
+    const form = `<form id="f-cumple" class="card stack" novalidate ${yo ? '' : 'style="box-shadow:inset 0 0 0 2px #F2B8CF"'}>
+        <div class="stack-s"><h2>${yo ? 'Cambiar tu cumpleaños' : '¿Cuándo es tu cumpleaños?'}</h2><span class="small muted">Es opcional. Solo se guarda el día y el mes, sin el año. Lo ve el equipo y ese día les llega un aviso a todos.</span></div>
+        <div class="row" style="flex-wrap:nowrap">
+          <div class="field" style="flex:1"><label for="cu-dia">Día</label><select class="input" id="cu-dia" name="dia">${opcDias(yo && yo.dia)}</select></div>
+          <div class="field" style="flex:2"><label for="cu-mes">Mes</label><select class="input" id="cu-mes" name="mes">${opcMeses(yo && yo.mes)}</select></div>
+        </div>
+        <div class="row" style="gap:8px">
+          <button class="btn btn-primary" type="submit" style="flex:1">Guardar</button>
+          ${yo ? '<button class="btn btn-soft" type="button" data-act="cumpleCancelar">Cancelar</button>' : ''}
+        </div>
+        ${yo ? '<button class="btn-link" type="button" style="color:var(--bad);align-self:flex-start" data-act="cumpleBorrar">Quitar mi cumpleaños</button>' : ''}
+      </form>`;
+    const mio = yo && !S.w.cumpleEdit ? `<div class="card between" style="padding:12px 16px"><span class="small" style="color:var(--ink2)">Tu cumpleaños: <b>${esc(fechaCumple(yo.dia, yo.mes))}</b></span><button class="btn btn-soft btn-sm" data-act="cumpleEditar">Cambiar</button></div>` : '';
+    // Próximos 30 días
+    const prox = [];
+    for (let i = 0; i <= 30; i++) { const d = addDays(hoy(), i); cumplesDel(d).forEach(c => prox.push({ c, d, i })); }
+    const fila = (c, sub) => `<div class="cum-row"><div class="cum-dia"><b>${c.dia}</b><span>${MESES_C[c.mes - 1]}</span></div><div class="stack-s" style="gap:1px;min-width:0"><span class="b">${esc(c.nombre + ' ' + (c.apellido || ''))}${c.personal_id === me.id ? ' <span class="xs muted">(vos)</span>' : ''}</span>${sub ? `<span class="small muted">${sub}</span>` : ''}</div></div>`;
+    const proxHtml = prox.length ? `<h2 style="padding-left:2px">Próximos</h2><div class="card divide" style="padding:2px 16px">${prox.map(x => fila(x.c, x.i === 0 ? '🎂 ¡Hoy!' : x.i === 1 ? 'Mañana' : cap(fechaLarga(x.d)).replace(/ de \d{4}$/, '') + ' · faltan ' + x.i + ' días')).join('')}</div>` : '';
+    // Todos los meses, empezando por el actual
+    let meses = '';
+    for (let k = 0; k < 12; k++) {
+      const m0 = (hm.mes - 1 + k) % 12, lista = cumplesDelMes(m0);
+      if (!lista.length) continue;
+      meses += `<h3 style="padding:6px 2px 0;font-size:15px">${cap(MESES[m0])}</h3><div class="card divide" style="padding:2px 16px">${lista.map(c => fila(c, '')).join('')}</div>`;
+    }
+    const total = (S.cumples || []).length;
+    return `${volverEquipo()}<h1>Cumpleaños</h1>
+      ${cajaCumpleHoy()}
+      ${esAdmin() ? '<p class="small muted">Cada persona carga el suyo desde la aplicación. Para cargar o corregir el de alguien: Personal → Editar.</p>' : (editar ? form : mio)}
+      ${esAdmin() && (!yo || S.w.cumpleEdit) ? form : esAdmin() ? mio : ''}
+      ${proxHtml}
+      ${total ? `<h2 style="padding-left:2px">Todo el año</h2>${meses}` : '<div class="empty">Todavía nadie cargó su cumpleaños.</div>'}`;
+  }
+};
+// --- Textos útiles
+async function cargarTextos() {
+  const { data, error } = await sb.from('textos').select('*').order('categoria').order('orden').order('titulo');
+  if (error) throw error;
+  return data || [];
+}
+VIEWS.textos = {
+  async load() { S.w.textos = await cargarTextos(); },
+  draw() {
+    const T = S.w.textos || [], q = (S.w.tq || '').trim().toLowerCase(), cat = S.w.tcat || '';
+    const cats = [...new Set(T.map(t => t.categoria))];
+    const vis = T.filter(t => (!cat || t.categoria === cat) && (!q || (t.titulo + ' ' + t.cuerpo + ' ' + t.categoria).toLowerCase().includes(q)));
+    const grupos = [...new Set(vis.map(t => t.categoria))];
+    return `${volverEquipo()}<h1>Textos útiles</h1>
+      <p class="small muted" style="margin-top:-6px">Información de trabajo que carga la coordinación. Tocá un título para leerlo.</p>
+      ${T.length ? `<div class="field"><label for="tx-q" class="sr">Buscar en los textos</label><input class="input" id="tx-q" type="search" placeholder="Buscar…" value="${esc(S.w.tq || '')}" data-input="tq"></div>
+      ${cats.length > 1 ? `<div class="chips" role="group" aria-label="Temas"><button class="chip" data-act="tcat" data-v="" aria-pressed="${!cat}">Todos</button>${cats.map(c => `<button class="chip" data-act="tcat" data-v="${esc(c)}" aria-pressed="${cat === c}">${esc(c)}</button>`).join('')}</div>` : ''}
+      ${grupos.map(g => `<h2 style="padding-left:2px">${esc(g)}</h2><div class="card" style="padding:0;overflow:hidden">${vis.filter(t => t.categoria === g).map(t => `
+        <details class="faq" ${q ? 'open' : ''}><summary>${esc(t.titulo)}${ICON.chev}</summary>
+          <div style="padding:0 16px 14px" class="stack-s"><div class="texto-body">${esc(t.cuerpo)}</div>
+          <div class="between" style="margin-top:6px"><span class="xs muted">Actualizado el ${esc(fechaTs(t.actualizado_at || t.creado_at))}</span><button class="btn btn-soft btn-sm" data-act="copiarTexto" data-id="${t.id}">Copiar</button></div></div>
+        </details>`).join('')}</div>`).join('') || '<div class="empty">No hay textos que coincidan con la búsqueda.</div>'}`
+      : '<div class="empty">Todavía no hay textos cargados.</div>'}`;
+  }
+};
+// --- Carga de datos
+VIEWS.datos = {
+  async load() { S.w.links = await cargarLinks(); },
+  draw() {
+    const F = (S.w.links || []).filter(l => l.categoria === 'datos' && /^https:\/\//i.test(l.url));
+    return `${volverEquipo()}<h1>Carga de datos</h1>
+      <p class="small" style="color:var(--ink2)">Acá se cargan los números de las actividades para las estadísticas del equipo. Por ahora la carga se hace en un formulario de Google: tocá el botón y completalo.</p>
+      ${F.length ? F.map(l => `<a class="card stack-s" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:var(--ink)">
+          <div class="row" style="gap:12px;flex-wrap:nowrap"><span class="ti" style="flex-shrink:0;width:44px;height:44px;border-radius:12px;background:#DDF3E4;color:#1E6B3A;display:flex;align-items:center;justify-content:center">${ICON.chart}</span>
+            <div class="stack-s" style="gap:1px;min-width:0"><span class="b" style="font-size:17px">${esc(l.titulo)}</span>${l.descripcion ? `<span class="small muted">${esc(l.descripcion)}</span>` : ''}</div></div>
+          <span class="btn btn-primary btn-block" style="margin-top:6px">Abrir el formulario ${ICON.ext}</span>
+        </a>`).join('') : '<div class="empty">Todavía no hay formularios cargados. Cuando la coordinación los agregue, van a aparecer acá.</div>'}`;
+  }
+};
+
+function fechaCumpleValida(d, m) { return m >= 1 && m <= 12 && d >= 1 && d <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
+async function guardarTexto(f, id) {
+  const titulo = f.titulo.value.trim(), categoria = f.categoria.value.trim(), cuerpo = f.cuerpo.value.trim();
+  if (!titulo) return toast('Poné un título.', true);
+  if (!categoria) return toast('Escribí el tema (por ejemplo: Protocolos).', true);
+  if (!cuerpo) return toast('Escribí el texto.', true);
+  const btn = f.querySelector('button[type=submit]');
+  setBusy(btn, true, 'Guardando…');
+  const datos = { titulo, categoria, cuerpo, autor_nombre: S.me.rol === 'superadmin' ? 'Administración' : nombreDe(S.me), actualizado_at: new Date().toISOString() };
+  const { error } = id ? await sb.from('textos').update(datos).eq('id', id) : await sb.from('textos').insert(datos);
+  if (error) { setBusy(btn, false); return toast(errMsg(error), true); }
+  S.a.textoEdit = null;
+  toast(id ? 'Texto guardado.' : 'Texto agregado.');
+  go('textosAdmin');
+}
 
 /* ---------- Ayuda ---------- */
 VIEWS.ayuda = {
@@ -1013,7 +1187,8 @@ VIEWS.ayuda = {
       <div class="card stack-s"><span class="small" style="color:var(--ink2)">Instalala para abrirla con un toque desde la pantalla de inicio.</span>
         <button class="btn btn-primary btn-block" data-act="instalarApp">Cómo instalar la app</button></div>`}
       <h2 style="padding-left:2px">Mi cuenta</h2>
-      <div class="card stack-s"><span class="b">${esc(nombreDe(S.me))}</span><span class="small muted">${esc(S.me.email)}</span><span class="small muted">${esc(S.me.telefono || '')}</span></div>
+      <div class="card stack-s"><span class="b">${esc(nombreDe(S.me))}</span><span class="small muted">${esc(S.me.email)}</span><span class="small muted">${esc(S.me.telefono || '')}</span>
+        <div class="between" style="border-top:1px solid var(--line2);padding-top:10px;margin-top:4px"><span class="small" style="color:var(--ink2)">🎂 ${S.me.cumple_dia ? 'Cumpleaños: <b>' + esc(fechaCumple(S.me.cumple_dia, S.me.cumple_mes)) + '</b>' : 'Todavía no cargaste tu cumpleaños'}</span><button class="btn btn-soft btn-sm" data-act="go" data-v="cumples">${S.me.cumple_dia ? 'Cambiar' : 'Cargar'}</button></div></div>
       <button class="btn btn-soft btn-block" style="color:var(--bad);background:#fff;box-shadow:inset 0 0 0 1px var(--line)" data-act="salir">Cerrar sesión</button>`;
   }
 };
@@ -1034,7 +1209,7 @@ async function contarPendientes() {
   });
 }
 function renderAdminShell() {
-  const items = [['solicitudes', 'Solicitudes'], ['calendarioGeneral', 'Calendario general'], ['meses', 'Meses habilitados'], ['grillasAdmin', 'Grillas'], ['alertas', 'Alertas'], ['linksAdmin', 'Links y mails'], ['personal', 'Personal'], ['preguntas', 'Preguntas'], ['registro', 'Registro'], ['configuracion', 'Configuración']];
+  const items = [['solicitudes', 'Solicitudes'], ['calendarioGeneral', 'Calendario general'], ['meses', 'Meses habilitados'], ['grillasAdmin', 'Grillas'], ['alertas', 'Alertas'], ['textosAdmin', 'Textos útiles'], ['linksAdmin', 'Links, mails y formularios'], ['cumples', 'Cumpleaños'], ['personal', 'Personal'], ['preguntas', 'Preguntas'], ['registro', 'Registro'], ['configuracion', 'Configuración']];
   $app().innerHTML = `
     <div class="a-shell">
       <aside class="a-side">
@@ -1150,7 +1325,8 @@ VIEWS.calendarioGeneral = {
         if (parse(d).getUTCMonth() !== m) cls += ' other';
         if (S.a.dia === d) cls = 'day aday sel';
         const nombres = lista.slice(0, 2).map(s => (s.personal && (s.personal.nombre || s.personal.email)) || '?');
-        rows += `<button class="${cls}" data-act="dia" data-v="${d}" aria-label="${esc(cap(fechaLarga(d)) + ': ' + n + ' ausentes')}">
+        const ck = parse(d).getUTCMonth() === m ? cumplesDel(d) : [];
+        rows += `<button class="${cls}" data-act="dia" data-v="${d}" aria-label="${esc(cap(fechaLarga(d)) + ': ' + n + ' ausentes' + (ck.length ? ', cumpleaños de ' + ck.map(c => c.nombre).join(' y ') : ''))}">${ck.length ? '<span class="ck" aria-hidden="true" style="right:auto;left:50%;transform:translateX(-50%)">🎂</span>' : ''}
           <span class="between" style="flex-wrap:nowrap"><span class="n">${parse(d).getUTCDate()}</span>${n ? `<span class="s" style="min-height:0">${n}/${cupo}</span>` : (S.feriados[d] ? '<span class="s" style="min-height:0">Fer.</span>' : '')}</span>
           ${nombres.map(x => `<span class="names">${esc(x)}</span>`).join('')}${n > 2 ? `<span class="names">+${n - 2}</span>` : ''}
         </button>`;
@@ -1162,6 +1338,7 @@ VIEWS.calendarioGeneral = {
       const l = de(S.a.dia);
       detalle = `<div class="card stack">
         <div class="between"><h2>${esc(cap(fechaLarga(S.a.dia)))}${S.feriados[S.a.dia] ? ' · ' + esc(S.feriados[S.a.dia]) : ''}</h2><span class="small muted">${l.length} de ${cupo} lugares ocupados</span></div>
+        ${cumplesDel(S.a.dia).length ? `<p class="small">🎂 Cumple${cumplesDel(S.a.dia).length > 1 ? 'n' : ''}: <b>${cumplesDel(S.a.dia).map(c => esc(c.nombre + ' ' + (c.apellido || ''))).join(', ')}</b></p>` : ''}
         ${l.length ? l.map(s => `<div class="between" style="border-top:1px solid var(--line2);padding-top:10px"><div class="stack-s" style="gap:2px"><span class="b">${esc(nombreDe(s.personal))}</span><span class="small muted">${s.tipo === 'vacaciones' ? 'Vacaciones · ' : 'ACA · '}${esc(rango(s.fecha_inicio, s.fecha_fin, s.tipo))}</span></div><span class="pill ${ESTADO[s.estado][1]}">${s.estado === 'pendiente' ? 'Pendiente' : 'Aprobado'}</span></div>`).join('') : '<p class="small muted">Nadie falta este día.</p>'}
       </div>`;
     }
@@ -1218,6 +1395,7 @@ VIEWS.grillasAdmin = {
   },
   draw() {
     return `
+      ${cajaCumpleHoy() ? `<div style="max-width:720px">${cajaCumpleHoy()}</div>` : ''}
       ${S.a.alertasV && S.a.alertasV.length ? `<div style="max-width:720px">${cajaAlertas(S.a.alertasV, S.a.alertaVista)}</div>` : ''}
       <div class="stack-s"><h1>Grillas</h1><p class="muted small">Subí la grilla como imagen (JPG, PNG o WEBP, hasta 10 MB). La ven todos los que tienen cuenta.</p></div>
       <form id="f-grilla" class="card stack" style="max-width:720px">
@@ -1270,6 +1448,36 @@ VIEWS.alertas = {
   }
 };
 
+/* ---------- Textos útiles (admin) ---------- */
+VIEWS.textosAdmin = {
+  async load() { S.a.textos = await cargarTextos(); },
+  draw() {
+    const T = S.a.textos || [], cats = [...new Set(T.map(t => t.categoria))];
+    const dl = `<datalist id="tx-cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`;
+    const campos = (t, id) => `
+        <div class="row" style="align-items:flex-end">
+          <div class="field" style="flex:2 1 260px"><label for="${id}-t">Título</label><input class="input input-sm" id="${id}-t" name="titulo" maxlength="120" required value="${esc(t ? t.titulo : '')}" placeholder="Ej.: Qué hacer si se pierde un menor"></div>
+          <div class="field" style="flex:1 1 180px"><label for="${id}-c">Tema</label><input class="input input-sm" id="${id}-c" name="categoria" maxlength="40" list="tx-cats" required value="${esc(t ? t.categoria : '')}" placeholder="Ej.: Protocolos"></div>
+        </div>
+        <div class="field"><label for="${id}-b">Texto</label><textarea class="textarea" id="${id}-b" name="cuerpo" maxlength="5000" required style="min-height:160px" placeholder="Escribí o pegá el texto completo.">${esc(t ? t.cuerpo : '')}</textarea></div>`;
+    const lista = cats.map(c => `<section class="card stack" style="max-width:860px"><h2>${esc(c)}</h2>${T.filter(t => t.categoria === c).map(t => S.a.textoEdit === t.id ? `
+        <form class="f-texto-editar stack" data-id="${t.id}" style="border-top:1px solid var(--line2);padding-top:12px" novalidate>${campos(t, 'te' + t.id)}
+          <div class="row" style="gap:8px"><button class="btn btn-soft btn-sm" type="button" data-act="textoEditCancel">Cancelar</button><button class="btn btn-primary btn-sm" type="submit">Guardar</button></div></form>` : `
+        <div class="between" style="border-top:1px solid var(--line2);padding-top:10px;align-items:flex-start">
+          <div class="stack-s" style="gap:2px;min-width:0;flex:1 1 300px"><span class="b">${esc(t.titulo)}</span><span class="small muted" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${esc(t.cuerpo)}</span><span class="xs muted">${esc(t.autor_nombre || '')} · ${esc(fechaTs(t.actualizado_at || t.creado_at))}</span></div>
+          <div class="row" style="gap:2px;flex-wrap:nowrap;margin-left:auto"><button class="btn-link" data-act="textoEdit" data-id="${t.id}">Editar</button><button class="btn-link" style="color:var(--bad)" data-act="textoBorrar" data-id="${t.id}">Borrar</button></div>
+        </div>`).join('')}</section>`).join('');
+    return `
+      <div class="stack-s"><h1>Textos útiles</h1><p class="muted small" style="max-width:680px">Información de trabajo para que todo el equipo la tenga a mano: protocolos, respuestas frecuentes del público, datos de las salas, etc. Los compañeros la ven en Equipo → Textos útiles, ordenada por tema y con buscador.</p></div>
+      ${dl}
+      <form id="f-texto" class="card stack" style="max-width:860px;box-shadow:inset 0 0 0 2px #BFD3EE" novalidate>
+        <h2>Agregar texto</h2>${campos(null, 'tn')}
+        <div><button class="btn btn-primary" type="submit">Agregar</button></div>
+      </form>
+      ${lista || '<div class="empty" style="max-width:860px">Todavía no hay textos cargados.</div>'}`;
+  }
+};
+
 /* ---------- Personal ---------- */
 VIEWS.personal = {
   async load() {
@@ -1293,6 +1501,7 @@ VIEWS.personal = {
             <div class="stack-s" style="gap:2px;flex:1 1 200px"><span class="b">${esc(nombreDe(p))}</span><span class="small muted">${esc(p.email)}</span></div>
             <div class="field" style="flex:0 1 170px"><label for="e-rol">Rol</label><select class="input input-sm" id="e-rol" name="rol">${optsRol(p.rol)}</select></div>
             <div class="field" style="flex:0 1 170px"><label for="e-tipo">Contratación</label><select class="input input-sm" id="e-tipo" name="tipo">${optsTipo(p.tipo_contratacion_id)}</select></div>
+            <div class="field" style="flex:0 1 190px"><label for="e-cd">Cumpleaños</label><div class="row" style="gap:6px;flex-wrap:nowrap"><select class="input input-sm" id="e-cd" name="cdia" aria-label="Día" style="width:76px">${opcDias(p.cumple_dia)}</select><select class="input input-sm" name="cmes" aria-label="Mes">${opcMeses(p.cumple_mes)}</select></div></div>
             <label class="row" style="gap:8px;min-height:40px;font-weight:600"><input type="checkbox" name="activo" ${p.activo ? 'checked' : ''} style="width:20px;height:20px">Habilitado</label>
             <div class="row" style="gap:8px"><button class="btn btn-soft btn-sm" type="button" data-act="editCancel">Cancelar</button><button class="btn btn-primary btn-sm" type="submit">Guardar</button></div>
           </form></td></tr>`;
@@ -1301,7 +1510,7 @@ VIEWS.personal = {
       return `<tr>
         <td class="b td-nombre" data-label="" style="${p.nombre ? '' : 'color:var(--muted);font-weight:500'}">${p.nombre ? esc(nombreDe(p)) : 'Todavía no entró'}</td>
         <td data-label="Mail" style="color:var(--ink2)">${esc(p.email)}</td>
-        <td data-label="Teléfono" style="color:var(--ink2);white-space:nowrap">${esc(p.telefono || '—')}</td>
+        <td data-label="Teléfono" style="color:var(--ink2);white-space:nowrap">${esc(p.telefono || '—')}${p.cumple_dia ? `<div class="xs muted">🎂 ${esc(fechaCumple(p.cumple_dia, p.cumple_mes))}</div>` : ''}</td>
         <td data-label="Contratación" style="color:var(--ink2)">${p.rol === 'trabajador' ? esc(tipoNom(p.tipo_contratacion_id)) : '—'}</td>
         <td data-label="Rol"><span class="pill ${p.rol === 'trabajador' ? 'p-gray' : 'p-vac'}">${ROL_TXT[p.rol]}</span></td>
         <td data-label="Estado"><span class="pill ${estado[1]}">${estado[0]}</span></td>
@@ -1391,11 +1600,11 @@ VIEWS.linksAdmin = {
       </section>`;
     }).join('');
     return `
-      <div class="stack-s"><h1>Links y mails</h1><p class="muted small" style="max-width:680px">Lo que ven todos los compañeros en la sección Links. Solo lo ve quien tiene una cuenta aprobada, así que el grupo de WhatsApp y los mails no quedan expuestos.</p></div>
+      <div class="stack-s"><h1>Links, mails y formularios</h1><p class="muted small" style="max-width:680px">Lo que ven todos los compañeros en Equipo → Links y mails. Los links de la sección "Carga de datos" aparecen en Equipo → Carga de datos (por ejemplo, el Google Forms de las actividades). Solo lo ve quien tiene una cuenta aprobada.</p></div>
       <form id="f-link" class="card stack" style="max-width:860px;box-shadow:inset 0 0 0 2px #BFD3EE" novalidate>
         <h2>Agregar link</h2>
         <div class="row" style="align-items:flex-end">
-          <div class="field" style="flex:1 1 200px"><label for="ln-t">Nombre</label><input class="input input-sm" id="ln-t" name="titulo" placeholder="Ej.: Agenda del centro cultural" maxlength="80" required></div>
+          <div class="field" style="flex:1 1 200px"><label for="ln-t">Nombre</label><input class="input input-sm" id="ln-t" name="titulo" placeholder="Ej.: Agenda del centro cultural o Carga de actividades" maxlength="80" required></div>
           <div class="field" style="flex:2 1 280px"><label for="ln-u">Dirección (link)</label><input class="input input-sm" id="ln-u" name="url" type="url" placeholder="https://…" required></div>
         </div>
         <div class="row" style="align-items:flex-end">
@@ -1793,6 +2002,34 @@ const ACT = {
   pregTab(d) { S.a.pregTab = d.v; go('preguntas'); },
   excel(d, el) { descargarExcel(el); },
   linkEdit(d) { S.a.linkEdit = Number(d.id); redraw(); },
+  tcat(d) { S.w.tcat = d.v; redraw(); },
+  async copiarTexto(d, el) {
+    const t = (S.w.textos || []).find(x => x.id === Number(d.id));
+    if (!t) return;
+    try { await navigator.clipboard.writeText(t.titulo + '\n\n' + t.cuerpo); el.textContent = '¡Copiado!'; setTimeout(() => { el.textContent = 'Copiar'; }, 2500); }
+    catch (_) { toast('No se pudo copiar. Mantené apretado el texto para copiarlo.', true); }
+  },
+  cumpleEditar() { S.w.cumpleEdit = true; redraw(); },
+  cumpleCancelar() { S.w.cumpleEdit = false; redraw(); },
+  async cumpleBorrar(d, el) {
+    if (!confirm('¿Quitar tu cumpleaños? Dejás de aparecer en la lista.')) return;
+    setBusy(el, true);
+    const { error } = await sb.rpc('guardar_cumple', { p_dia: null, p_mes: null });
+    if (error) { setBusy(el, false); return toast(errMsg(error), true); }
+    S.me.cumple_dia = null; S.me.cumple_mes = null; S.w.cumpleEdit = false;
+    toast('Listo, quitamos tu cumpleaños.');
+    go('cumples');
+  },
+  textoEdit(d) { S.a.textoEdit = Number(d.id); redraw(); },
+  textoEditCancel() { S.a.textoEdit = null; redraw(); },
+  async textoBorrar(d, el) {
+    if (!confirm('¿Borrar este texto? Deja de verse para todos.')) return;
+    setBusy(el, true);
+    const { error } = await sb.from('textos').delete().eq('id', Number(d.id));
+    if (error) { setBusy(el, false); return toast(errMsg(error), true); }
+    toast('Texto borrado.');
+    go('textosAdmin');
+  },
   async copiarMail(d, el) {
     try { await navigator.clipboard.writeText(d.v); el.textContent = '¡Copiado!'; setTimeout(() => { el.textContent = 'Copiar'; }, 2500); }
     catch (_) { prompt('Copiá este mail:', d.v); }
@@ -1842,6 +2079,19 @@ const FORMS = {
     toast('Alerta enviada a todo el equipo.');
     go('alertas');
   },
+  async 'f-cumple'(f) {
+    const dia = f.dia.value ? Number(f.dia.value) : null, mes = f.mes.value ? Number(f.mes.value) : null;
+    if (!dia || !mes) return toast('Elegí el día y el mes.', true);
+    if (!fechaCumpleValida(dia, mes)) return toast('Esa fecha no existe. Revisá el día y el mes.', true);
+    const btn = f.querySelector('button[type=submit]');
+    setBusy(btn, true, 'Guardando…');
+    const { error } = await sb.rpc('guardar_cumple', { p_dia: dia, p_mes: mes });
+    if (error) { setBusy(btn, false); return toast(errMsg(error), true); }
+    S.me.cumple_dia = dia; S.me.cumple_mes = mes; S.w.cumpleEdit = false;
+    toast('¡Listo! Guardamos tu cumpleaños.');
+    go('cumples');
+  },
+  async 'f-texto'(f) { await guardarTexto(f, null); },
   async 'f-link'(f) {
     const titulo = f.titulo.value.trim(), url = f.url.value.trim(), descripcion = f.descripcion.value.trim() || null, categoria = f.categoria.value;
     if (!titulo) return toast('Poné un nombre para el link.', true);
@@ -1949,9 +2199,13 @@ const FORMS = {
   async 'f-editar'(f) {
     const id = f.dataset.id, rol = f.rol.value, activo = f.activo.checked;
     if (id === S.me.id && (rol === 'trabajador' || !activo) && !confirm('Te estás quitando el acceso de administrador. ¿Seguro?')) return;
-    const { error } = await sb.from('personal').update({ rol, activo, tipo_contratacion_id: f.tipo.value ? Number(f.tipo.value) : null }).eq('id', id);
+    const cd = f.cdia.value ? Number(f.cdia.value) : null, cm = f.cmes.value ? Number(f.cmes.value) : null;
+    if ((cd === null) !== (cm === null)) return toast('Para el cumpleaños elegí el día y el mes (o dejá los dos vacíos).', true);
+    if (cd && !fechaCumpleValida(cd, cm)) return toast('Esa fecha de cumpleaños no existe.', true);
+    const { error } = await sb.from('personal').update({ rol, activo, tipo_contratacion_id: f.tipo.value ? Number(f.tipo.value) : null, cumple_dia: cd, cumple_mes: cm }).eq('id', id);
     if (error) return toast(errMsg(error), true);
     S.a.edit = null;
+    await cargarCumples();
     toast('Cambios guardados.');
     if (id === S.me.id) return boot();
     go('personal');
@@ -1993,12 +2247,13 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => {
   const f = e.target;
-  const fn = FORMS[f.id] || (f.classList.contains('f-tipo') ? FORMS['f-tipo'] : f.classList.contains('f-aprobar') ? FORMS['f-aprobar'] : f.classList.contains('f-responder') ? FORMS['f-responder'] : f.classList.contains('f-link-editar') ? FORMS['f-link-editar'] : null);
+  const fn = FORMS[f.id] || (f.classList.contains('f-tipo') ? FORMS['f-tipo'] : f.classList.contains('f-aprobar') ? FORMS['f-aprobar'] : f.classList.contains('f-responder') ? FORMS['f-responder'] : f.classList.contains('f-link-editar') ? FORMS['f-link-editar'] : f.classList.contains('f-texto-editar') ? (x => guardarTexto(x, Number(x.dataset.id))) : null);
   if (fn) { e.preventDefault(); fn(f); }
 });
 document.addEventListener('input', e => {
-  if (e.target.dataset.input === 'buscar' || e.target.dataset.input === 'regQ') {
-    if (e.target.dataset.input === 'regQ') S.a.regQ = e.target.value; else S.a.q = e.target.value;
+  const k = e.target.dataset.input;
+  if (k === 'buscar' || k === 'regQ' || k === 'tq') {
+    if (k === 'regQ') S.a.regQ = e.target.value; else if (k === 'tq') S.w.tq = e.target.value; else S.a.q = e.target.value;
     const idInput = e.target.id;
     const pos = e.target.selectionStart;
     redraw();
